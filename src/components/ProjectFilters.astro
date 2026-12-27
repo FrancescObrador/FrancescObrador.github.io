@@ -7,6 +7,8 @@ const t = useTranslations(lang);
 
 // Get all unique tags from available TAGS for filtering (or a subset)
 const filterTags = [
+    "dotnet",
+    "csharp",
     "react",
     "typescript",
     "cpp",
@@ -115,7 +117,7 @@ const filterTags = [
         });
     }
 
-    document.addEventListener("astro:page-load", setupFilters);
+    setupFilters();
 </script>
 
 <style>

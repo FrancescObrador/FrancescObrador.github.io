@@ -13,6 +13,8 @@ const {
   description,
   tags,
   link,
+  linkLabel,
+  details,
   github,
   type,
   loading = "lazy",
@@ -22,19 +24,21 @@ const t = useTranslations(lang);
 ---
 
 <article
-  class="project-item group grid md:grid-cols-2 gap-8 p-6 rounded-2xl bg-slate-100/40 dark:bg-slate-800/30 ring-1 ring-slate-200 dark:ring-slate-800/50 hover:ring-slate-300 dark:hover:ring-slate-700 transition-all duration-300"
+  class:list={["project-item group grid gap-8", image && "md:grid-cols-2", "p-6 rounded-2xl bg-slate-100/40 dark:bg-slate-800/30 ring-1 ring-slate-200 dark:ring-slate-800/50 hover:ring-slate-300 dark:hover:ring-slate-700 transition-all duration-300"]}
   data-category={type}
   data-tags={JSON.stringify(tags)}
 >
   {/* Contenedor con aspect-ratio fijo 16:9 */}
-  <div
-    class="relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow aspect-[16/9] cursor-zoom-in group/image skeleton"
+  {image && <button
+    type="button"
+    aria-label={`${t("projects.enlarge")}: ${title}`}
+    class="block w-full relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow aspect-[16/9] cursor-zoom-in group/image skeleton"
     data-lightbox-trigger
     data-src={image.src}
     data-alt={title}
   >
     <Image
-      alt={`${title} project screenshot`}
+      alt={title}
       class="project-image object-cover w-full h-full transition-all duration-700 opacity-0 group-hover/image:scale-105"
       loading={loading}
       decoding="async"
@@ -55,15 +59,15 @@ const t = useTranslations(lang);
       }
     </script>
     {/* Overlay sutil al hacer hover */}
-    <div
+    <span
       class="absolute inset-0 bg-black/0 group-hover/image:bg-black/10 transition-colors flex items-center justify-center"
     >
       <Icon
         name="heroicons:magnifying-glass-plus"
         class="w-10 h-10 text-white opacity-0 group-hover/image:opacity-100 transition-opacity drop-shadow-lg"
       />
-    </div>
-  </div>
+    </span>
+  </button>}
 
   {/* Resto del contenido igual */}
   <div class="flex flex-col justify-between">
@@ -93,6 +97,14 @@ const t = useTranslations(lang);
         class="text-pretty leading-relaxed text-slate-600 dark:text-slate-300"
         set:html={description}
       />
+      {
+        details && (
+          <p
+            class="text-pretty text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+            set:html={details}
+          />
+        )
+      }
     </div>
 
     <div class="flex flex-wrap gap-3 mt-6">
@@ -114,28 +126,10 @@ const t = useTranslations(lang);
             class="bg-slate-500/10 text-slate-600 dark:text-slate-400 hover:bg-slate-500/20"
           >
             <Icon name="items/link" class="size-5" />
-            {t("projects.live_preview")}
+            {linkLabel ?? t("projects.live_preview")}
           </LinkButton>
         )
       }
     </div>
   </div>
 </article>
-
-<script>
-  // Lightbox Trigger Logic
-  const triggers = document.querySelectorAll("[data-lightbox-trigger]");
-  triggers.forEach((trigger) => {
-    trigger.addEventListener("click", () => {
-      const src = trigger.getAttribute("data-src");
-      const alt = trigger.getAttribute("data-alt");
-
-      window.dispatchEvent(
-        new CustomEvent("open-lightbox", {
-          detail: { src, alt },
-        }),
-      );
-    });
-  });
-</script>
-

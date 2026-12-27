@@ -14,27 +14,27 @@ No test suite. `astro check` (TypeScript + Astro types) runs as part of `build`.
 
 ## Architecture
 
-Astro 5 static site — Francesc Obrador's personal portfolio. Tailwind CSS for styling, `astro-icon` + heroicons for SVG icons.
+Astro 7 static site — Francesc Obrador's personal portfolio. Tailwind CSS for styling, `astro-icon` + heroicons for SVG icons.
 
 ### i18n routing
 
-Three locales: `es` (default), `en`, `ca`. Default locale (`es`) maps to `/`, others to `/en/` and `/ca/`.
+Three locales: `ca` (default), `es`, `en`. Default locale (`ca`) maps to `/`, others to `/es/` and `/en/`. `/ca` redirects to `/`.
 
 - `src/i18n/ui.ts` — all translatable strings as a typed `const` object
 - `src/i18n/utils.ts` — `getLangFromUrl(url)` + `useTranslations(lang)` helpers
-- Pages live under `src/pages/` (root = es), `src/pages/en/`, `src/pages/ca/`
+- Pages live under `src/pages/` (root = ca), `src/pages/es/`, `src/pages/en/`
 - **Adding a new string:** add the key to all three locales in `ui.ts` first, then reference it with `t("key")`
 
 ### Content collections
 
-Defined in `src/content/config.ts`. Two collections:
+Defined in `src/content.config.ts`. Two collections:
 
 - `experience` — markdown files under `src/content/experience/{es,en,ca}/`
 - `projects` — markdown files under `src/content/projects/{es,en,ca}/`
 
 Each collection has locale sub-folders; always create/edit all three locales together.
 
-**Project frontmatter fields:** `title`, `description`, `image` (imported asset), `tags` (array of `TAGS` values from `src/data/tags.ts`), `link?`, `github?`, `type` (`'work'` | `'personal'`).
+**Project frontmatter fields:** `title`, `description`, `image?` (imported asset), `tags` (array of `TAGS` values from `src/data/tags.ts`), `link?`, `linkLabel?` (defaults to the "live demo" string), `github?`, `type` (`'work'` | `'personal'`).
 
 ### Adding a technology tag
 
@@ -53,4 +53,6 @@ Dark/light mode toggled via `portfolio-theme` in `localStorage`. The `dark` clas
 
 ### Deployment
 
-Deployed to **Vercel** (not GitHub Pages). The `dist/` folder is committed but Vercel builds automatically on push.
+Deployed to **Vercel** (not GitHub Pages). Vercel builds automatically on push; `dist/` is git-ignored.
+
+`vercel.json` holds the `/ca` redirect and the security headers. The CSP only allows same-origin resources: a new external script, image or endpoint must be added there. Analytics is a small inline GoatCounter request in `Layout.astro`, with no third-party script.

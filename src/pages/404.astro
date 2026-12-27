@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// Static hosting serves one 404 for every locale, so it speaks all three
+const messages = [
+  { lang: "ca", text: "Aquesta pàgina no existeix.", home: "Tornar a l'inici", href: "/" },
+  { lang: "es", text: "Esta página no existe.", home: "Volver al inicio", href: "/es/" },
+  { lang: "en", text: "This page doesn't exist.", home: "Back to home", href: "/en/" },
+];
+---
+
+<Layout title="404 - Francesc Obrador" description="404">
+  <div class="px-4 pt-40 text-center space-y-8">
+    <h1 class="text-6xl">404</h1>
+    {
+      messages.map(({ lang, text, home, href }) => (
+        <p lang={lang}>
+          {text}{" "}
+          <a href={href} class="font-semibold underline text-blue-700 dark:text-blue-300">
+            {home}
+          </a>
+        </p>
+      ))
+    }
+  </div>
+</Layout>

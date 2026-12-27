@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import tailwind from "@astrojs/tailwind";
 import icon from "astro-icon";
 
 import sitemap from "@astrojs/sitemap";
@@ -7,17 +6,21 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   site: "https://francescobrador.dev",
-  integrations: [tailwind(), icon(), sitemap()],
+  integrations: [icon(), sitemap()],
   i18n: {
-    defaultLocale: "es",
-    locales: ["es", "en", "ca"],
+    defaultLocale: "ca",
+    locales: ["ca", "es", "en"],
     routing: {
       prefixDefault: false
     }
   },
   prefetch: true,
-  devOptions: {
-    port: process.env.PORT | 3000,
-    host: '0.0.0.0',
-  }
+  // Keep spaces between inline elements (Astro 7 strips them by default)
+  compressHTML: true,
+  vite: {
+    build: {
+      // Keep vendor prefixes for older browsers
+      cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"],
+    },
+  },
 });

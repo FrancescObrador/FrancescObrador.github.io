@@ -1,8 +1,10 @@
-import { defineCollection, z } from 'astro:content';
-import { TAGS } from '../data/tags';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { TAGS } from './data/tags';
 
 const experience = defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
     schema: z.object({
         title: z.string(),
         company: z.string(),
@@ -15,13 +17,14 @@ const experience = defineCollection({
 });
 
 const projects = defineCollection({
-    type: 'content',
+    loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
     schema: ({ image }) => z.object({
         title: z.string(),
         description: z.string(),
-        image: image(),
+        image: image().optional(),
         tags: z.array(z.enum(Object.keys(TAGS) as [string, ...string[]])),
         link: z.string().optional(),
+        linkLabel: z.string().optional(),
         github: z.string().optional(),
         type: z.enum(['work', 'personal']),
     }),

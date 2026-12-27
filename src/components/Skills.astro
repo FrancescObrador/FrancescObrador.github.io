@@ -9,6 +9,20 @@ const t = useTranslations(lang);
 
 const skillCategories = [
     {
+        title: t("skills.backend"),
+        icon: "heroicons:server",
+        color: "from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400",
+        skills: [
+            "csharp",
+            "dotnet",
+            "aspnet",
+            "sqlserver",
+            "nodejs",
+            "postgres",
+            "azure",
+        ] as (keyof typeof TAGS)[],
+    },
+    {
         title: t("skills.frontend"),
         icon: "heroicons:window",
         color: "from-blue-500/20 to-cyan-500/20 text-blue-600 dark:text-blue-400",
@@ -20,18 +34,6 @@ const skillCategories = [
             "tailwind",
             "react",
             "angular",
-        ] as (keyof typeof TAGS)[],
-    },
-    {
-        title: t("skills.backend"),
-        icon: "heroicons:server",
-        color: "from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400",
-        skills: [
-            "nodejs",
-            "dotnet",
-            "aspnet",
-            "postgres",
-            "azure",
         ] as (keyof typeof TAGS)[],
     },
     {

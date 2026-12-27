@@ -3,11 +3,11 @@ import { getLangFromUrl, useTranslations } from "../i18n/utils";
 import { Image } from "astro:assets";
 import GradientText from "./shared/GradientText.astro";
 import SocialPill from "./shared/SocialPill.astro";
+import avatar from "../assets/images/avatar.webp";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const personalImageAlt = "Francesc Obrador - Software Developer";
 ---
 
 <div class="grid gap-8 md:grid-cols-[auto_1fr] md:items-start">
@@ -16,8 +16,8 @@ const personalImageAlt = "Francesc Obrador - Software Developer";
       <Image
         width="160"
         height="160"
-        src="https://avatars.githubusercontent.com/u/43440273?v=4"
-        alt={personalImageAlt}
+        src={avatar}
+        alt="Francesc Obrador"
         loading="eager"
         fetchpriority="high"
         decoding="sync"
@@ -50,6 +50,14 @@ const personalImageAlt = "Francesc Obrador - Software Developer";
       </div>
 
       <nav class="flex flex-wrap gap-3 mt-6">
+        <SocialPill
+          href="mailto:obrador.francesc@gmail.com"
+          icon="heroicons:envelope"
+          class="bg-blue-700 text-white hover:bg-blue-800"
+        >
+          {t("nav.contact")}
+        </SocialPill>
+
         <SocialPill
           href="https://linkedin.com/in/francesc-obrador"
           icon="social/linkedin"

@@ -14,7 +14,7 @@ const EXPERIENCE = experienceEntries
   .map((entry) => ({
     ...entry.data,
     technologies: (entry.data.technologies ?? []) as (keyof typeof TAGS)[],
-    description: entry.body.split("\n").filter((line) => line.trim() !== ""),
+    description: (entry.body ?? "").split("\n").filter((line) => line.trim() !== ""),
   }))
   .sort((a, b) => parseInt(b.date) - parseInt(a.date));
 ---

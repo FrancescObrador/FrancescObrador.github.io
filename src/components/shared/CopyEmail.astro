@@ -22,6 +22,7 @@ const t = useTranslations(lang);
         data-text-copy={t("contact.copy_email")}
         data-text-copied={t("contact.copied")}
         title={t("contact.copy_email")}
+        aria-label={t("contact.copy_email")}
     >
         <Icon name="heroicons:clipboard" class="w-4 h-4 copy-icon" />
         <Icon name="heroicons:check" class="w-4 h-4 success-icon hidden" />
@@ -70,8 +71,7 @@ const t = useTranslations(lang);
         });
     }
 
-    // Run on page load and after transitions
-    document.addEventListener("astro:page-load", setupCopyButtons);
+    setupCopyButtons();
 </script>
 
 <style>

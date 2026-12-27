@@ -4,20 +4,28 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "start": "astro preview --port $PORT --host 0.0.0.0",
     "build": "astro check && astro build",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "0.9.6",
-    "@astrojs/sitemap": "^3.7.0",
-    "@astrojs/tailwind": "6.0.2",
-    "@fontsource-variable/inter": "^5.2.8",
-    "@iconify-json/heroicons": "^1.2.2",
-    "astro": "5.17.2",
-    "astro-icon": "^1.1.0",
-    "tailwindcss": "^3.4.3",
-    "typescript": "^5.4.5"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@iconify-json/heroicons": "^1.2.3",
+    "astro": "^7.5.3",
+    "astro-icon": "^1.2.0",
+    "autoprefixer": "^10.7.1",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2",
+    "sucrase": "^3.35.1"
   }
 }

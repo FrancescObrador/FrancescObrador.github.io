@@ -1,18 +1,26 @@
 ---
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 
+const t = useTranslations(getLangFromUrl(Astro.url));
 ---
 
-<div
+<dialog
     id="image-modal"
-    class="fixed inset-0 z-[100] flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300 bg-slate-950/90 backdrop-blur-sm"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Vista ampliada de la imagen del proyecto"
+    class="fixed inset-0 m-0 w-screen h-screen max-w-none max-h-none p-4 bg-transparent backdrop:bg-slate-950/90 backdrop:backdrop-blur-sm"
+    aria-label={t("modal.label")}
 >
+    <div class="flex items-center justify-center w-full h-full">
+        <img
+            id="modal-image"
+            alt=""
+            class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+        />
+    </div>
     <button
         id="close-modal"
-        class="absolute top-6 right-6 p-2 text-white/50 hover:text-white transition-colors z-50"
-        aria-label="Close modal"
+        type="button"
+        class="absolute top-6 right-6 p-2 text-white/70 hover:text-white transition-colors"
+        aria-label={t("modal.close")}
     >
         <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -20,6 +28,7 @@
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
+            aria-hidden="true"
         >
             <path
                 stroke-linecap="round"
@@ -28,58 +37,28 @@
                 d="M6 18L18 6M6 6l12 12"></path>
         </svg>
     </button>
-
-    <div
-        class="relative max-w-7xl max-h-[90vh] w-full h-full flex items-center justify-center"
-    >
-        <img
-            id="modal-image"
-            src=""
-            alt=""
-            class="max-w-full max-h-full object-contain rounded-lg shadow-2xl scale-95 transition-transform duration-300"
-        />
-    </div>
-</div>
+</dialog>
 
 <script>
-    const modal = document.getElementById("image-modal");
+    // Native <dialog> handles Escape, focus trapping and focus restore
+    const modal = document.getElementById("image-modal") as HTMLDialogElement;
     const modalImg = document.getElementById("modal-image") as HTMLImageElement;
-    const closeBtn = document.getElementById("close-modal");
 
-    const openModal = (src: string, alt: string) => {
-        if (!modal || !modalImg) return;
-        modalImg.src = src;
-        modalImg.alt = alt;
-        modal.classList.remove("opacity-0", "pointer-events-none");
-        document.body.style.overflow = "hidden";
+    document
+        .querySelectorAll<HTMLElement>("[data-lightbox-trigger]")
+        .forEach((trigger) => {
+            trigger.addEventListener("click", () => {
+                modalImg.src = trigger.dataset.src ?? "";
+                modalImg.alt = trigger.dataset.alt ?? "";
+                modal.showModal();
+                document.body.style.overflow = "hidden";
+            });
+        });
 
-        // Trigger scale animation
-        setTimeout(() => {
-            modalImg.classList.remove("scale-95");
-            modalImg.classList.add("scale-100");
-        }, 10);
-    };
-
-    const closeModal = () => {
-        if (!modal || !modalImg) return;
-        modal.classList.add("opacity-0", "pointer-events-none");
-        modalImg.classList.remove("scale-100");
-        modalImg.classList.add("scale-95");
-        document.body.style.overflow = "";
-    };
-
-    // Listen for custom event
-    window.addEventListener("open-lightbox", ((e: CustomEvent) => {
-        const { src, alt } = e.detail;
-        openModal(src, alt);
-    }) as EventListener);
-
-    closeBtn?.addEventListener("click", closeModal);
-    modal?.addEventListener("click", (e) => {
-        if (e.target !== modalImg) closeModal();
+    modal.addEventListener("click", (e) => {
+        if (e.target !== modalImg) modal.close();
     });
-
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeModal();
+    modal.addEventListener("close", () => {
+        document.body.style.overflow = "";
     });
 </script>

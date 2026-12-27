@@ -4,6 +4,7 @@ description: "A web application for creating and managing personalized movie lis
 image: "../../../assets/images/movyflick.webp"
 tags: ["react", "typescript", "redux", "tailwind", "firebase"]
 github: "https://github.com/FrancescObrador/proyecto-final-diri"
+link: "https://francescobrador.github.io/proyecto-final-diri/"
 type: "personal"
 ---
 

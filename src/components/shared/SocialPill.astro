@@ -8,11 +8,12 @@ interface Props {
 }
 
 const { href, icon, class: className } = Astro.props;
+const isMail = href.startsWith("mailto:");
 ---
 
 <a
   href={href}
-  target="_blank"
+  target={isMail ? undefined : "_blank"}
   rel="noopener noreferrer"
   class={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium transition-colors rounded-full ${className || ""}`}
 >

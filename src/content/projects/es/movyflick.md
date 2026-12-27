@@ -4,6 +4,7 @@ description: "Una aplicación web para crear y gestionar listas de películas pe
 image: "../../../assets/images/movyflick.webp"
 tags: ["react", "typescript", "redux", "tailwind", "firebase"]
 github: "https://github.com/FrancescObrador/proyecto-final-diri"
+link: "https://francescobrador.github.io/proyecto-final-diri/"
 type: "personal"
 ---
 

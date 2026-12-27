@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://francescobrador.com/sitemap-index.xml
+Sitemap: https://francescobrador.dev/sitemap-index.xml

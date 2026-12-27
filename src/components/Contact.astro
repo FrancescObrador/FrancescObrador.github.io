@@ -1,0 +1,29 @@
+---
+import SocialPill from "./shared/SocialPill.astro";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<div
+  class="p-8 text-center rounded-3xl bg-blue-500/10 ring-1 ring-blue-500/20"
+>
+  <h2 class="text-3xl">{t("contact.title")}</h2>
+  <p class="mt-3 text-slate-600 dark:text-slate-300">{t("contact.text")}</p>
+  <div class="flex flex-wrap justify-center gap-3 mt-6">
+    <SocialPill
+      href="mailto:obrador.francesc@gmail.com"
+      icon="heroicons:envelope"
+      class="bg-blue-700 text-white hover:bg-blue-800"
+    >
+      {t("contact.email_cta")}
+    </SocialPill>
+    <SocialPill
+      href="https://linkedin.com/in/francesc-obrador"
+      icon="social/linkedin"
+      class="bg-white text-blue-700 ring-1 ring-blue-700/30 hover:bg-blue-50 dark:bg-slate-900 dark:text-blue-300 dark:hover:bg-slate-800"
+    >
+      {t("contact.linkedin_cta")}
+    </SocialPill>
+  </div>
+</div>

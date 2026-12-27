@@ -4,5 +4,6 @@ description: "Desarrollo de mec√°nicas de juego centradas en red e implementaci√
 image: "../../../assets/images/project-st.webp"
 tags: ["unreal", "cpp"]
 link: "https://www.devuego.es/bd/fjuego/project-st"
+linkLabel: "Ficha en DeVuego"
 type: "work"
 ---
